@@ -43,3 +43,7 @@ See `evidence/` and `SECURITY.md` for measured checks. Local tests are not publi
 ## Attribution
 
 Original composition rules, sound synthesis, interface and Solidity created for the Taskmarket ABX bounty. Inspired by the constraints of early console music; no Zelda or Pokemon melodies, samples, logos or assets are used. MIT-licensed project code. Development dependencies: viem (MIT), esbuild (MIT). Solidity compiler GPL-3.0; Foundry MIT/Apache-2.0. ABX tooling is maintained by Art Blocks; see its distributed license and source. No third-party runtime JavaScript is shipped in the player.
+
+## Scrolling repair status
+
+The ABX canvas wrapper originally inherited `overflow:hidden` into the page. CSS now restores document scrolling, wraps narrow controls, and constrains grid widths. Verified in the wrapper at desktop and 390px mobile widths, including reaching the footer and opening disclosures. The public Base Sepolia repair is confirmed; Base publication is pending sponsorship budget renewal. See `evidence/scroll-fix-status.json`. The build preserves the original large script chunk and appends the CSS patch to reduce the pending Base update to one changed chunk.

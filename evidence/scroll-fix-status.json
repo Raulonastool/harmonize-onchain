@@ -1,0 +1,11 @@
+{
+  "testnetTransaction": "0xc2ce7326731beb6b32e6dd451144e6b5a850ecce650148eee6a4f04679b78674",
+  "testnetOperation": "op_7307a718ab0a477e806bde444d3c28a2",
+  "testnetSponsored": true,
+  "testnetPublicScrollVerified": true,
+  "baseStatus": "blocked: sponsorship budget; no update transaction sent",
+  "baseRemainingBudgetUsd": "0.038065",
+  "baseRetryAfterUtc": "2026-11-29T04:09:37.825Z",
+  "basePlan": "replace-script: only chunk index 1, 6755 bytes",
+  "personalFundsSpent": false
+}

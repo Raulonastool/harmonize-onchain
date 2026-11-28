@@ -1,0 +1,16 @@
+  script: 2 chunk(s) on-chain → 2 chunk(s) in dist/instrument.js
+    write 1 chunk(s): index 1
+
+  ◆ Set script chunk [1] (6755 bytes)  (dry run — nothing sent)
+    contract     0x78b35e1b689505a95404aE7D987DD165c9fC810B
+    index        1
+    bytes        6755
+    to           0x78b35e1b689505a95404aE7D987DD165c9fC810B
+    signer       0x701d83059696c8Bee9d1Cd24fe3E87f6Ab2Bb24d
+    simulation   provider check pending — the transaction executes in simulation; creator-wallet gas payment is selected and checked when it is sent
+    signing lane: sponsor; readiness: unknown
+    - creator grant, account eligibility, payment mode and fee budget
+    - the transaction executes in simulation; creator-wallet gas payment is selected and checked when it is sent
+
+  Re-run without --dry-run to send (lane: sponsor).
+
