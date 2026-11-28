@@ -1,0 +1,15 @@
+{
+  "chainId": 8453,
+  "composer": "0xE473bfF4e131ad3F403b77b2D824Ca7669FBB80E",
+  "composerTransaction": "0x8ae52710c7dc9777ddbb5e6880ab42b220f6b037770474fd1e8811cc36b4308c",
+  "composerOperation": "op_563157f3f85f4f58884ca51da9c167c0",
+  "collection": "0x78b35e1b689505a95404aE7D987DD165c9fC810B",
+  "collectionTransaction": "0x0b50373ed04a51dd90a51fbe77a3f86bca600743ed6ce9f7eb1e99746997045f",
+  "setupTransaction": "0x13d4d679ed2fac8413920a0f047d389409d984e35fbeb6aca957dc467c6ce993",
+  "collectionOperation": "op_147dda27f1e74554950c27adb0ea904c",
+  "setupOperation": "op_42e3a80a97494c1dbeb21004227fd7e9",
+  "payer": "ABX sponsorship confirmed for all three operations",
+  "tokenId": 0,
+  "sourceVerification": "Sourcify exact_match",
+  "deploymentBlock": 63245224
+}

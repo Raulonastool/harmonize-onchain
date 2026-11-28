@@ -1,0 +1,16 @@
+{
+  "network": "anvil local only",
+  "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "transaction": "0xd0694b10420a232d5e5a5e39eb86df5b40a4b4e5363988341b457305b6fb57d0",
+  "duetId": "0x7d9dff63b438607a47f25d089a9b99f67cea6bc12c3afb168bdf09ed4e36be4c",
+  "estimatedTransactionGas": "78428",
+  "actualTransactionGas": "78428",
+  "scoreSectionHashes": [
+    "0x8541462e783f91c5b975e3a10c24aded12d899cb97bfcfcea8c44e0e594de61f",
+    "0xec3bfe33cec49b04bcbdd7142d952eecfaffb909db0c151b85bff48592756255",
+    "0xab41fef85cdb1df5c1dea994e1a332bfa4db172690f2ae5039739081745f031e",
+    "0x3ace174d460dc32e6b49801577a6a5ecaec0760a56a00c2a0a122c9dabcb0ab6"
+  ],
+  "replayRejected": true,
+  "abiEncodingMatches": true
+}

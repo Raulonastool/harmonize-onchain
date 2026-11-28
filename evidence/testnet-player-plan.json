@@ -1,0 +1,104 @@
+{
+  "command": "deploy-code",
+  "dryRun": true,
+  "sent": false,
+  "address": "0x78b35e1b689505a95404aE7D987DD165c9fC810B",
+  "chain": "base-sepolia",
+  "chainId": 84532,
+  "factory": "0xEAB8a19fEada0DDba2FDE324715eBbB6234B5616",
+  "salt": "0x701d83059696c8bee9d1cd24fe3e87f6ab2bb24dc80fca30d94cacef33e74110",
+  "saltPinned": true,
+  "name": "Harmonize",
+  "symbol": "HARM",
+  "onChainUri": true,
+  "plan": {
+    "schemaVersion": 4,
+    "family": "code",
+    "lane": "sponsor",
+    "paymentPolicy": "prefer-self-payment",
+    "transactions": {
+      "approvals": 2,
+      "legs": [
+        "chunks",
+        "onchain-uri",
+        "mints",
+        "deploy"
+      ]
+    },
+    "roles": {
+      "signer": "0x701d83059696c8bee9d1cd24fe3e87f6ab2bb24d",
+      "owner": "0x701d83059696c8bee9d1cd24fe3e87f6ab2bb24d",
+      "royaltyReceiver": "0x701d83059696c8bee9d1cd24fe3e87f6ab2bb24d",
+      "primaryPayee": null,
+      "minter": null
+    },
+    "royalty": {
+      "bps": 0,
+      "capBps": 0,
+      "burnable": false
+    },
+    "custody": {
+      "onChainUri": true,
+      "imageOnChain": null,
+      "backend": null,
+      "tokenUriBase": null,
+      "contractUriBase": null,
+      "renderer": "0xBfa4181cd005b2CA64f8F124456c9fb6111a3A27",
+      "image": null
+    },
+    "mint": {
+      "deferred": false,
+      "count": 1,
+      "amountPerId": null,
+      "recipient": "0x701d83059696c8bee9d1cd24fe3e87f6ab2bb24d"
+    },
+    "estimate": {
+      "ethApprox": "0.00004",
+      "gasApprox": "7022200",
+      "feeBreakdown": {
+        "executionGasSource": "heuristic",
+        "gasPriceWei": "6000000",
+        "executionFeeWei": "42133200000000",
+        "l1DataFeeWei": null,
+        "operatorFeeWei": null,
+        "totalWei": null,
+        "unavailableReason": "The creator-wallet provider prices this operation at signing time."
+      }
+    },
+    "warnings": [
+      "--image-renderer 0xE473bfF4e131ad3F403b77b2D824Ca7669FBB80E has NO code on 'base-sepolia' — that is NOT a deployed renderer. A real deploy REFUSES it. Deploy a Solidity image renderer (fork SeedSvgRenderer.sol) first.",
+      "renderer check — yours to verify (the CLI confirms code at the address, NOT that render() behaves): an IAbxFieldRenderer must NEVER revert for any token/param state incl. the collection surface (tokenId = type(uint256).max) — a revert bricks the WHOLE tokenURI (no try/catch) — and must return the right content-type (image → image/svg+xml · attributes → a JSON array). Review the render function + forge-test it before shipping. Invariants: reference/code.md.",
+      "thumbnail: ⚠ --image-renderer has NO code on-chain — a real deploy REFUSES it; deploy the Solidity renderer first (fork SeedSvgRenderer.sol)",
+      "the thumbnail surface resolves to NOTHING a marketplace can see — fix before deploy (a deploy-time decision you can't add later without a re-point tx): thumbnail ⇒ --image-renderer <Solidity SVG> / --image-base <public bucket> / a resolver."
+    ],
+    "surfaces": {
+      "thumbnail": {
+        "ok": false,
+        "detail": "⚠ --image-renderer has NO code on-chain — a real deploy REFUSES it; deploy the Solidity renderer first (fork SeedSvgRenderer.sol)"
+      },
+      "traits": {
+        "ok": true,
+        "detail": "none (the script reports no traits)"
+      },
+      "postParams": {
+        "ok": true,
+        "detail": "no named collector inputs recognized by static inspection"
+      }
+    },
+    "dependencies": {
+      "count": 0,
+      "registry": null
+    },
+    "resume": null
+  },
+  "readiness": {
+    "ready": false,
+    "status": "unknown",
+    "missing": [],
+    "unchecked": [
+      "creator grant, account eligibility, payment mode and fee budget",
+      "transaction execution and balance including fees have not been verified"
+    ],
+    "valueCompatibleWithSponsorship": null
+  }
+}

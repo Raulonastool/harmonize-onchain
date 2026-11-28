@@ -1,0 +1,23 @@
+
+  verify Harmonize
+    canonical: yes (factory-verified) · owner 0x701d83059696c8Bee9d1Cd24fe3E87f6Ab2Bb24d
+    token #0: minted
+    renderer image — bytes are stored on chain; no separate hash commitment to compare
+    live data: none (settled params only — the live view makes zero extra chain reads)
+    ⚠ script: UNLOCKED — the owner can still change the program. Freeze the work with abx lock-script 0x78b35e1b689505a95404aE7D987DD165c9fC810B (lock-field/lock-uri don't cover the script)
+    param hooks: unlocked — no hook is set, but the owner can still add one (a transfer hook can block transfers/mints). Freeze with `abx lock-param-hooks 0x78b35e1b689505a95404aE7D987DD165c9fC810B`
+    render check is against THIS node's store; for a HOSTED drop use `abx verify 0x78b35e1b689505a95404aE7D987DD165c9fC810B --remote <resolver>`
+    ⚠ 1/1 token(s) that need a derived image have no render in THIS node's store (#0)
+      published to a hosted resolver? check there: abx verify 0x78b35e1b689505a95404aE7D987DD165c9fC810B --remote <resolver>
+      else render them: abx render 0x78b35e1b689505a95404aE7D987DD165c9fC810B (once) · abx effects (continuous)
+    on-chain URI lane: generator 0x05823faC69865F8A6c15c69D1Cb8F10Db87014e2 · tokenURI renderer 0xBfa4181cd005b2CA64f8F124456c9fb6111a3A27
+    ✓ generator is the CURRENT canonical one for base-sepolia
+    ✓ tokenURI renderer is CURRENT (spec v12)
+    ✓ generator branch: template — the document assembles from the on-chain script chunks
+    ✓ chain-complete — every dependency resolves to on-chain bytes; no server, gateway, or CDN in the graph
+      chain-complete describes WHERE the bytes come from, not that they are frozen: a Registry dependency is re-fetched from the registry on every read, so its bytes can change even with lock-dependencies set. Locks freeze this contract; they cannot freeze another one.
+    ✓ tokenURI(0) resolves ON-CHAIN: data:application/json;base64 — decoded from the contract, no server
+    ✓ animation_url: data:text/html;base64 — 28435 bytes of HTML, decoded (the full document, inline)
+
+  live view animates regardless; the placeholder only affects the static marketplace thumbnail.
+

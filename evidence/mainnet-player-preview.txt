@@ -1,0 +1,50 @@
+
+  ABX Self-Host Toolkit — deploy code project
+  a program is the content; output is a function of its params
+
+[1] Trust anchor
+    would reuse canonical SeriesCode factory 0xEAB8a19fEada0DDba2FDE324715eBbB6234B5616
+
+[2] On-chain URI
+    would point the collection animation_url at the canonical generator 0x4F74De4835B51414a4DA83527589aEDc41A26FaE (computed on-chain)
+    would resolve tokenURI/contractURI ON-CHAIN via the renderer 0xBfa4181cd005b2CA64f8F124456c9fb6111a3A27
+    off-chain fallback pointer left empty (the renderer is authoritative); set --public-base-url to bake one anyway.
+
+[3] Content
+    ✓ script 26696 bytes → 2 on-chain chunk(s)
+    ⚠  --image-renderer 0xE473bfF4e131ad3F403b77b2D824Ca7669FBB80E has NO code on 'base' — that is NOT a deployed renderer. A real deploy REFUSES it. Deploy a Solidity image renderer (fork SeedSvgRenderer.sol) first.
+    collection description + image → on-chain field(s) (ride the deploy tx)
+    ⚠  renderer check — yours to verify (the CLI confirms code at the address, NOT that render() behaves): an IAbxFieldRenderer must NEVER revert for any token/param state incl. the collection surface (tokenId = type(uint256).max) — a revert bricks the WHOLE tokenURI (no try/catch) — and must return the right content-type (image → image/svg+xml · attributes → a JSON array). Review the render function + forge-test it before shipping. Invariants: reference/code.md.
+
+[4] Deploy plan — a 1-token code project to base
+    deployer 0x701d83059696c8bee9d1cd24fe3e87f6ab2bb24d
+    deterministic address: 0x78b35e1b689505a95404aE7D987DD165c9fC810B
+    name "Harmonize" · symbol HARM · max 1 · royalty 0% · cap 0%
+    content: script 26696 bytes → 2 on-chain chunk(s)
+    seed source: none (--no-seed / not configured)
+    PostParam schema(s): none
+    dependencies: none
+    mint: 1 token(s) in order → 0x701d83059696c8bee9d1cd24fe3e87f6ab2bb24d at deploy
+    paused: yes — public/minter mint closed until `abx unpause` (owner reserves still mint)
+    resolution: ON-CHAIN — tokenURI/contractURI via the metadata renderer 0xBfa4181cd005b2CA64f8F124456c9fb6111a3A27; animation_url computed by the generator 0x4F74De4835B51414a4DA83527589aEDc41A26FaE (template branch — the full HTML document, inline)
+      on-chain URI legs (ride the setup multicall): collection animation_url field (renderer rep → 0x4F74De4835B51414a4DA83527589aEDc41A26FaE) · setTokenURIRenderer · setContractURIRenderer (the param surface enumerates on-chain — no leg, nothing to maintain)
+      chain-complete expectation: yes — no dependencies — the document assembles from the script chunks alone (abx verify reads onChainStatus from chain after deploy)
+      local register+index still happens — a resolver remains the kinder serving path (live view at a real URL, thumbnail publishing).
+    transactions: 2 (deploy + 1 setup transaction: chunks/on-chain-uri/mints)
+    approvals   2 wallet approval(s)
+    Execution fee: 0.0000421764 ETH (rough estimate of 7,029,400 gas)
+    L1 data fee: unavailable
+    Operator fee: unavailable
+    Est. total network fee: unavailable (standard wallet transactions; excludes off-chain storage)
+    The creator-wallet provider prices this operation at signing time.
+
+[5] Surfaces — what marketplaces will see (settle them NOW; fixing one later is an owner-signed re-point + re-render)
+    ⚠  thumbnail: ⚠ --image-renderer has NO code on-chain — a real deploy REFUSES it; deploy the Solidity renderer first (fork SeedSvgRenderer.sol)
+    traits: none (the script reports no traits)
+    postparams: no named collector inputs recognized by static inspection
+    ⚠  the thumbnail surface resolves to NOTHING a marketplace can see — fix before deploy (a deploy-time decision you can't add later without a re-point tx): thumbnail ⇒ --image-renderer <Solidity SVG> / --image-base <public bucket> / a resolver.
+      nothing to render — the thumbnail is computed on-chain and the animation assembles on-chain from your script; no runner, no bucket, no refresh. verify from chain: abx tokenuri 0x78b35e1b689505a95404aE7D987DD165c9fC810B (decodes name + on-chain SVG + traits)
+    render/storage  ✓ fs can serve what it stores
+
+  dry run — nothing sent, no bytes stored. Re-run without --dry-run to deploy.
+

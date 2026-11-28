@@ -1,0 +1,1 @@
+{"name":"harmonize-onchain","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"forge test -vv","dev":"node scripts/serve.mjs"},"dependencies":{"viem":"2.58.8"},"devDependencies":{"esbuild":"0.25.12"}}

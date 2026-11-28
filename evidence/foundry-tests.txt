@@ -1,0 +1,21 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 574.22ms
+Compiler run successful!
+2026-11-28T04:09:28.394221Z  WARN evm::traces::external: etherscan config not found
+
+Ran 12 tests for test/Harmonize.t.sol:HarmonizeTest
+[PASS] testContractWallet() (gas: 176762)
+[PASS] testCrossChainReplayRejected() (gas: 27180)
+[PASS] testCrossContractReplayRejected() (gas: 1265662)
+[PASS] testExpiredRejected() (gas: 16966)
+[PASS] testFuzzCover(address,uint256,bytes32) (runs: 256, μ: 13125, ~: 13125)
+[PASS] testFuzzScoreProperties(address,address,uint8) (runs: 256, μ: 186894, ~: 180625)
+[PASS] testFuzzSolo(address,uint8) (runs: 256, μ: 60787, ~: 60012)
+[PASS] testGasHarmonize() (gas: 71298)
+[PASS] testGasPreview() (gas: 85408)
+[PASS] testInvalidSignatureAndPair() (gas: 28348)
+[PASS] testMutualDuetAndReplay() (gas: 230289)
+[PASS] testWrongAcceptorRejected() (gas: 26662)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 73.87ms (130.30ms CPU time)
+
+Ran 1 test suite in 94.12ms (73.87ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)

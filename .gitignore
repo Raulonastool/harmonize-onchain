@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.abx-self-host/
+.agents/
+.claude/
+node_modules/
+out/
+cache/
+broadcast/
+.DS_Store

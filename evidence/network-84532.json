@@ -1,0 +1,14 @@
+{
+  "chainId": 84532,
+  "address": "0xE473bfF4e131ad3F403b77b2D824Ca7669FBB80E",
+  "bytecodeExactMatch": true,
+  "runtimeBytes": 6022,
+  "sectionHashes": [
+    "0x4e9f57475882b7eae5764929e93c40e2e1e75f3cfb62478e75531828bde793bf",
+    "0x736f0adbef423d140e5c0ffcd22c7996024b1e4f348d4314f8e1d33659c9179d",
+    "0xf16f9b320537e7306b3464908c2c7b4d2af2668abc7e34fc3cbca6583ef6afa3",
+    "0x876a87097b897af95a86e935c524afae7b4eaa67e0a3a9cd4e0ad0b54a2ce4a8"
+  ],
+  "coverValidated": true,
+  "checkedAt": "2026-11-28T04:10:29.983Z"
+}

@@ -1,0 +1,40 @@
+
+Detector: divide-before-multiply
+Harmonize._pitch(uint8,uint8,uint8) (contracts/Harmonize.sol#128-130) performs a multiplication on the result of a division:
+	- base + key + uint8(SCALE[degree % 7]) + 12 * (degree / 7) (contracts/Harmonize.sol#129)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+
+Detector: incorrect-equality
+Harmonize._degree(uint8,uint8) (contracts/Harmonize.sol#121-127) uses a dangerous strict equality:
+	- step == 3 (contracts/Harmonize.sol#126)
+Harmonize.preview(address,address,uint8) (contracts/Harmonize.sol#69-117) uses a dangerous strict equality:
+	- tick > 0 && score[pos - 1] != 0 && ((ident >> 5) & 1) == 0 (contracts/Harmonize.sol#99)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: uninitialized-local
+Harmonize.preview(address,address,uint8).n (contracts/Harmonize.sol#89) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: timestamp
+Harmonize.harmonize(address,uint64,bytes) (contracts/Harmonize.sol#44-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (contracts/Harmonize.sol#46)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+Harmonize.harmonize(address,uint64,bytes) (contracts/Harmonize.sol#44-61) uses assembly
+	- INLINE ASM (contracts/Harmonize.sol#56)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: cyclomatic-complexity
+Harmonize.preview(address,address,uint8) (contracts/Harmonize.sol#69-117) has a high cyclomatic complexity (21).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: low-level-calls
+Low level call in Harmonize.harmonize(address,uint64,bytes) (contracts/Harmonize.sol#44-61):
+	- (ok,result) = partner.staticcall(abi.encodeWithSelector(bytes4(0x1626ba7e),digest,signature)) (contracts/Harmonize.sol#51)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (1 contracts with 102 detectors), 8 result(s) found
+'forge clean' running (wd: <project>)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: <project>)

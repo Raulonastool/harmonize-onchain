@@ -1,0 +1,12 @@
+{
+  "chainId": 84532,
+  "composer": "0xE473bfF4e131ad3F403b77b2D824Ca7669FBB80E",
+  "composerTransaction": "0x4f2ed9706d86f1e5dab41f4059e0d0144f2e360197e5feb0cbe662af7c0c64ac",
+  "composerOperation": "op_4e7cc97629d547db93f18785e867fd56",
+  "payer": "ABX sponsorship",
+  "collection": "0x78b35e1b689505a95404aE7D987DD165c9fC810B",
+  "tokenId": 0,
+  "collectionTransaction": "0x58252fae35be1b4e2d45dfac2f46c8f504c927a567d9beb83d74205e62e37e20",
+  "setupTransaction": "0xf628de31ec2049b1f808f156f4d67d1408613e295d7e98c3d48691f689108808",
+  "sourceVerification": "Sourcify exact_match"
+}
